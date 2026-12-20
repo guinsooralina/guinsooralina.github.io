@@ -71,6 +71,14 @@ export const disciplines: Discipline[] = [
     folderUrl: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt',
     assignments: [
       {
+        title: 'Чекинатор ключей',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/decypher',
+      },
+      {
+        title: 'Яндекс QUERYSTRING',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/greeting56',
+      },
+      {
         title: 'Задание 1. HTTPS-ресурс в Яндекс Облаке',
         url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/task-01',
       },
@@ -83,12 +91,32 @@ export const disciplines: Discipline[] = [
         url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/task-03',
       },
       {
+        title: 'Чекинатор «Маршрутизация»',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/routes47',
+      },
+      {
         title: 'Задание 4. Заголовки и тело запроса',
         url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/task-04',
       },
       {
         title: 'Проверятор размеров изображения',
         url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/size2json',
+      },
+      {
+        title: 'Проверятор сжатия',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/zipper57',
+      },
+      {
+        title: 'Тест 23-04-2026',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/quiz',
+      },
+      {
+        title: 'Запись в БД — проверятор',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/insert7',
+      },
+      {
+        title: 'Экзаменационное. Генерация цветного PNG',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/makecolor',
       },
     ],
   },

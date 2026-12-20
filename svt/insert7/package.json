@@ -1,0 +1,8 @@
+{
+  "name": "kodaktor-insert-demo",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "mongodb": "3.4.1"
+  }
+}
