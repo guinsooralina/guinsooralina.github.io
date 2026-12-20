@@ -26,6 +26,10 @@ export const disciplines: Discipline[] = [
         title: 'Лабораторная работа 3. Построение бинарного дерева (без рекурсии)',
         url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3/lab-03',
       },
+      {
+        title: 'Лабораторная работа 4. Мемоизация',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3/lab-04',
+      },
     ],
   },
 ];
