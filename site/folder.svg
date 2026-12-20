@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 430">
+  <defs>
+    <linearGradient id="lilac" x2="0.3" y2="1">
+      <stop stop-color="#d5bdff"/>
+      <stop offset="1" stop-color="#ab87ef"/>
+    </linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <path d="M21 0H0V21" fill="none" stroke="#cbc0e6" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <g stroke="#292335" stroke-width="4" stroke-linejoin="round">
+    <path fill="#8258d7" d="M12 385V99Q12 80 31 80H142L183 118H406Q427 118 427 140V385Z"/>
+    <g transform="rotate(-13 222 200)">
+      <rect x="68" y="46" width="303" height="302" rx="8" fill="#ffda66"/>
+      <path fill="#fffdf7" d="M88 30H338L380 72V348H88Z"/>
+      <path fill="url(#grid)" stroke="none" d="M90 32H338L378 72V340H90Z"/>
+      <path fill="#efe9fc" d="M338 30V72H380Z"/>
+      <path d="M135 111L117 129L135 147M176 111L194 129L176 147M165 101L146 157" stroke="#7042cc" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+    <path fill="url(#lilac)" d="M12 377L36 210Q39 191 58 191H247L289 154H438Q458 154 455 176L426 386Q424 405 405 405H33Q9 405 12 377Z"/>
+    <g transform="translate(331 286) rotate(12)">
+      <circle r="66" fill="#ffdf61" stroke="white" stroke-width="11"/>
+      <circle r="61" fill="none"/>
+      <ellipse cx="-18" cy="-13" rx="4" ry="12"/>
+      <ellipse cx="18" cy="-13" rx="4" ry="12"/>
+      <path d="M-33 10Q0 56 33 10" fill="none" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <rect x="59" y="331" width="125" height="42" rx="7" fill="#fffdf7"/>
+    <path d="M75 352H166" stroke-dasharray="4 5 7 3 2 3" stroke-width="23"/>
+  </g>
+</svg>
