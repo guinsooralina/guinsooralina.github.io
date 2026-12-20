@@ -6,13 +6,13 @@ from typing import ParamSpec, Protocol, TypeVar, cast
 
 P = ParamSpec("P")
 R = TypeVar("R")
-T = TypeVar("T", covariant=True)
+T_co = TypeVar("T_co", covariant=True)
 
 
-class Cached(Protocol[P, T]):
+class Cached(Protocol[P, T_co]):
     """Интерфейс функции со статистикой и сбросом кэша."""
 
-    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> T:
+    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> T_co:
         """Вернуть результат вызова."""
         ...
 

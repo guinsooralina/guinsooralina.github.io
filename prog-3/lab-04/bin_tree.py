@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import deque
 from collections.abc import Callable
 from functools import lru_cache
-from typing import TypedDict
+from typing import Protocol, TypedDict
 
 from memo import memoize
 
@@ -77,7 +77,29 @@ def gen_bin_tree_recursive_memo(
     return _branch(gen_bin_tree_recursive_memo, height, root, left_leaf, right_leaf)
 
 
-def make_lru(maxsize: int | None):
+class LruBuilder(Protocol):
+    """Генератор дерева с доступом к статистике LRU."""
+
+    def __call__(
+        self,
+        height: int = ...,
+        root: Number = ...,
+        left_leaf: Rule = ...,
+        right_leaf: Rule = ...,
+    ) -> TreeNode:
+        """Построить дерево с заданными параметрами."""
+        ...
+
+    def cache_clear(self) -> None:
+        """Очистить кэш."""
+        ...
+
+    def cache_info(self) -> tuple[int, int, int | None, int]:
+        """Вернуть статистику стандартного кэша."""
+        ...
+
+
+def make_lru(maxsize: int | None) -> LruBuilder:
     """Создать рекурсивный генератор с отдельным LRU-кэшем ёмкости maxsize."""
 
     @lru_cache(maxsize=maxsize, typed=True)
