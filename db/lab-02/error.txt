@@ -1,0 +1,1 @@
+ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`store`.`orders`, CONSTRAINT `fk_item` FOREIGN KEY (`product_id`, `shop_id`) REFERENCES `products` (`id`, `shop_id`))

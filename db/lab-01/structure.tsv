@@ -1,0 +1,2 @@
+Table	Create Table
+users	CREATE TABLE `users` (\n  `id` int NOT NULL AUTO_INCREMENT,\n  `name` varchar(50) NOT NULL,\n  `email` varchar(45) NOT NULL,\n  `gender` enum('M','F') DEFAULT NULL,\n  `bday` date DEFAULT NULL,\n  `postal_code` varchar(10) DEFAULT NULL,\n  `rating` float DEFAULT NULL,\n  `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `email` (`email`)\n) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb3

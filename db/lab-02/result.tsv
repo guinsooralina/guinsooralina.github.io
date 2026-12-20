@@ -1,0 +1,5 @@
+id	fio	name	model	category	quantity	fee
+1	Иванова Алина Даниловна	Полка	Монополия	Стратегии	2	200.00
+2	Петров Архип	Партия	Диксит	Ассоциации	1	300.00
+products	orders	deliveries
+1	1	1

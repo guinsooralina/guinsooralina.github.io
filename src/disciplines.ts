@@ -158,4 +158,34 @@ export const disciplines: Discipline[] = [
       },
     ],
   },
+  {
+    name: 'Базы данных',
+    folderUrl: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/db',
+    assignments: [
+      {
+        title: '№0. Подключение к MySQL Workbench',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/db/lab-00',
+      },
+      {
+        title: '№1. Пользователи и резюме',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/db/lab-01',
+      },
+      {
+        title: '№2. Модели счетов и интернет-магазина',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/db/lab-02',
+      },
+      {
+        title: '№3. Реляционная алгебра. Доставка, игры и сотрудники',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/db/lab-03',
+      },
+      {
+        title: '№4. Реляционная алгебра. Состав заказов',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/db/lab-04',
+      },
+      {
+        title: '№5. Учёт жёстких дисков. Нормальная форма Бойса — Кодда',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/db/lab-05',
+      },
+    ],
+  },
 ];

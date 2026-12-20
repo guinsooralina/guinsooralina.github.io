@@ -1,0 +1,9 @@
+serial	model	manufacturer	website	capacity_gb	rpm	interface	purchased	failed	comments
+A01	H1	Atlas	https://atlas.example	1000	7200	SATA	2024-01-10	NULL	NULL
+A02	H1	Atlas	https://atlas.example	1000	7200	SATA	2024-01-12	2026-02-11	Отказ двигателя
+A03	H2	Atlas	https://atlas.example	2000	5400	SATA	2025-05-15	NULL	Архив
+B01	J1	Orion	https://orion.example	4000	7200	SAS	2025-06-01	NULL	NULL
+missing
+0
+extra
+0
