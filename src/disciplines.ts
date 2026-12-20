@@ -18,6 +18,10 @@ export const disciplines: Discipline[] = [
         title: 'Лабораторная работа 1. Сумма двух',
         url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3/lab-01',
       },
+      {
+        title: 'Лабораторная работа 2. Построение бинарного дерева',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3/lab-02',
+      },
     ],
   },
 ];
