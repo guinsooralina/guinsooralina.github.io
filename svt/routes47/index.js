@@ -25,7 +25,7 @@ exports.handler = async function handler(event) {
       headers: { ...responseHeaders, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         date: `${parts.day}-${parts.month}-${parts.year}`,
-        login: 'demo',
+        login: '1155283',
       }),
     };
   }

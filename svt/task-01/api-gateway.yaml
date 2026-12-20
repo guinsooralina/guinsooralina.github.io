@@ -20,9 +20,9 @@ paths:
         http_code: 200
         http_headers:
           Content-Type: 'text/plain; charset=utf-8'
-          X-Author: 'demo'
+          X-Author: '1155283'
           Access-Control-Allow-Methods: '*'
           Access-Control-Allow-Origin: '*'
           Access-Control-Expose-Headers: 'X-Author, Access-Control-Allow-Methods, Access-Control-Allow-Origin'
         content:
-          '*': 'demo'
+          '*': '1155283'
