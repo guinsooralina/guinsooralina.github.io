@@ -13,6 +13,11 @@ export const disciplines: Discipline[] = [
   {
     name: 'prog-3',
     folderUrl: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3',
-    assignments: [],
+    assignments: [
+      {
+        title: 'Лабораторная работа 1. Сумма двух',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3/lab-01',
+      },
+    ],
   },
 ];
