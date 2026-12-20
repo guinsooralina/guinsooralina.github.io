@@ -30,6 +30,10 @@ export const disciplines: Discipline[] = [
         title: 'Лабораторная работа 4. Мемоизация',
         url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3/lab-04',
       },
+      {
+        title: 'Лабораторная работа 5. Курсы валют по API и логирование',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3/lab-05',
+      },
     ],
   },
 ];

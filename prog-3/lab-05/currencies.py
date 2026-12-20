@@ -1,12 +1,15 @@
 """Получение курсов валют из ежедневной сводки ЦБ через HTTP."""
 
+import logging
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from functools import wraps
-from typing import ParamSpec, TypeVar
+from typing import ParamSpec, TextIO, TypeVar
 
 import requests
 
+logger = logging.getLogger(__name__)
 DEFAULT_URL = "https://www.cbr-xml-daily.ru/daily_json.js"
 REQUEST_TIMEOUT = 5
 P = ParamSpec("P")
@@ -21,9 +24,26 @@ class CurrencyNotFoundError(Exception):
     """Запрошенного кода валюты нет в сводке."""
 
 
-def write_error(message: str) -> None:
-    """Записать одну ошибку в стандартный поток вывода."""
-    print(f"ERROR: {message}", file=sys.stdout)
+class InvalidRateError(Exception):
+    """Значение курса не является числом."""
+
+
+@contextmanager
+def console_logging(stream: TextIO | None = None) -> Iterator[None]:
+    """Временно направить ошибки модуля в stream или текущий stdout."""
+    handler = logging.StreamHandler(sys.stdout if stream is None else stream)
+    handler.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
+    level, propagate = logger.level, logger.propagate
+    logger.setLevel(logging.ERROR)
+    logger.propagate = False
+    logger.addHandler(handler)
+    try:
+        yield
+    finally:
+        logger.removeHandler(handler)
+        handler.close()
+        logger.setLevel(level)
+        logger.propagate = propagate
 
 
 def log_errors(
@@ -38,7 +58,7 @@ def log_errors(
                 return func(*args, **kwargs)
             except requests.exceptions.RequestException as exc:
                 write_message(f"Ошибка запроса: {exc}")
-            except (RatesDataError, CurrencyNotFoundError) as exc:
+            except (RatesDataError, CurrencyNotFoundError, InvalidRateError) as exc:
                 write_message(str(exc))
             return None
 
@@ -47,7 +67,7 @@ def log_errors(
     return decorate
 
 
-@log_errors(write_error)
+@log_errors(logger.error)
 def get_currencies(
     currency_codes: list[str], url: str = DEFAULT_URL
 ) -> dict[str, int | float] | None:
@@ -71,5 +91,8 @@ def get_currencies(
         entry = rates[code]
         if not isinstance(entry, dict) or "Value" not in entry:
             raise RatesDataError(f"Отсутствует курс валюты {code}")
-        result[code] = entry["Value"]
+        value = entry["Value"]
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise InvalidRateError(f"Курс {code} должен быть числом")
+        result[code] = value
     return result
