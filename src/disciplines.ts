@@ -66,4 +66,30 @@ export const disciplines: Discipline[] = [
       },
     ],
   },
+  {
+    name: 'Серверные веб-технологии',
+    folderUrl: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt',
+    assignments: [
+      {
+        title: 'Задание 1. HTTPS-ресурс в Яндекс Облаке',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/task-01',
+      },
+      {
+        title: 'Задание 2. Контекст вызова функции',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/task-02',
+      },
+      {
+        title: 'Задание 3. Promise и Fetch',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/task-03',
+      },
+      {
+        title: 'Задание 4. Заголовки и тело запроса',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/task-04',
+      },
+      {
+        title: 'Проверятор размеров изображения',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/svt/size2json',
+      },
+    ],
+  },
 ];

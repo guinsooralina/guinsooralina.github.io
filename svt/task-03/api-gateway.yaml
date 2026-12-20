@@ -1,0 +1,64 @@
+openapi: '3.0.0'
+info:
+  title: Kodaktor Practices
+  version: '6.0.0'
+x-yc-apigateway:
+  ignoreTrailingSlashes: false
+paths:
+  /promise/:
+    get:
+      operationId: getPromiseTaskSource
+      responses:
+        '200':
+          description: JavaScript source for the promise task function
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=UTF-8'
+          Access-Control-Allow-Origin: '*'
+        content:
+          '*': |-
+            function task(x) {
+              return x < 18 ? Promise.resolve('yes') : Promise.reject('no');
+            }
+  /fetch/:
+    get:
+      operationId: getFetchPage
+      responses:
+        '200':
+          description: Page that fetches text from the entered URL
+          content:
+            text/html:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/html; charset=UTF-8'
+          Access-Control-Allow-Origin: '*'
+        content:
+          '*': |-
+            <!doctype html>
+            <html lang="ru">
+            <head>
+              <meta charset="UTF-8">
+              <title>Получить текст</title>
+            </head>
+            <body>
+              <input id="inp" type="text" aria-label="Адрес">
+              <button id="bt" type="button">Получить</button>
+              <script>
+                const input = document.getElementById('inp');
+                document.getElementById('bt').addEventListener('click', async () => {
+                  const response = await fetch(input.value);
+                  input.value = await response.text();
+                });
+              </script>
+            </body>
+            </html>

@@ -1,0 +1,28 @@
+openapi: '3.0.0'
+info:
+  title: Kodaktor Practices
+  version: '6.0.0'
+x-yc-apigateway:
+  ignoreTrailingSlashes: false
+paths:
+  /:
+    get:
+      operationId: getAuthorId
+      responses:
+        '200':
+          description: Author ID
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=utf-8'
+          X-Author: 'demo'
+          Access-Control-Allow-Methods: '*'
+          Access-Control-Allow-Origin: '*'
+          Access-Control-Expose-Headers: 'X-Author, Access-Control-Allow-Methods, Access-Control-Allow-Origin'
+        content:
+          '*': 'demo'

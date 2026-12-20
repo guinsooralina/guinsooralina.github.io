@@ -1,0 +1,46 @@
+openapi: '3.0.0'
+info:
+  title: Kodaktor Practices
+  version: '6.0.0'
+x-yc-apigateway:
+  ignoreTrailingSlashes: false
+paths:
+  /login/:
+    get:
+      operationId: getLogin
+      responses:
+        '200':
+          description: Login
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=UTF-8'
+          Access-Control-Allow-Origin: '*'
+        content:
+          '*': 'demo'
+  /sample/:
+    get:
+      operationId: getTaskSource
+      responses:
+        '200':
+          description: JavaScript source for the task function
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=UTF-8'
+          Access-Control-Allow-Origin: '*'
+        content:
+          '*': |-
+            function task(x) {
+              return x * (this ** 2);
+            }
