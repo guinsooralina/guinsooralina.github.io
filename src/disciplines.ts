@@ -5,7 +5,14 @@ type Assignment = {
 
 type Discipline = {
   name: string;
+  folderUrl: string;
   assignments: Assignment[];
 };
 
-export const disciplines: Discipline[] = [];
+export const disciplines: Discipline[] = [
+  {
+    name: 'prog-3',
+    folderUrl: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/prog-3',
+    assignments: [],
+  },
+];

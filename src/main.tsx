@@ -37,11 +37,14 @@ function Assignments() {
           <p>Пока нет опубликованных работ</p>
         </div>
       )}
-      {disciplines.map(({ name, assignments }) => (
-        <details key={name}>
+      {disciplines.map(({ name, folderUrl, assignments }) => (
+        <details key={name} open={disciplines.length === 1}>
           <summary>{name}</summary>
           {assignments.length === 0 ? (
-            <p>Заданий пока нет</p>
+            <div className="empty">
+              <img src="/notebook.svg" width="160" height="102" alt="" />
+              <p>Заданий пока нет</p>
+            </div>
           ) : (
             <ol>
               {assignments.map(({ title, url }) => (
@@ -51,6 +54,7 @@ function Assignments() {
               ))}
             </ol>
           )}
+          <a className="folder" href={folderUrl}>Папка курса на GitHub</a>
         </details>
       ))}
     </section>
