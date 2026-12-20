@@ -1,0 +1,41 @@
+openapi: '3.0.0'
+info:
+  title: greeting56
+  version: '2.0.0'
+paths:
+  /:
+    get:
+      operationId: getGreeting
+      parameters:
+        - name: user
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: HTML greeting
+          content:
+            text/html:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: 'FUNCTION_ID'
+  /login:
+    get:
+      operationId: getLogin
+      responses:
+        '200':
+          description: Moodle login
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=UTF-8'
+          Access-Control-Allow-Origin: '*'
+        content:
+          '*': 'demo'

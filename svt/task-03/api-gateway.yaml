@@ -5,6 +5,24 @@ info:
 x-yc-apigateway:
   ignoreTrailingSlashes: false
 paths:
+  /login/:
+    get:
+      operationId: getLogin
+      responses:
+        '200':
+          description: Login
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=UTF-8'
+          Access-Control-Allow-Origin: '*'
+        content:
+          '*': 'demo'
   /promise/:
     get:
       operationId: getPromiseTaskSource

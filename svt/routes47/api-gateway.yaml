@@ -1,0 +1,52 @@
+openapi: '3.0.0'
+info:
+  title: routes47
+  version: '3.0.0'
+x-yc-apigateway:
+  ignoreTrailingSlashes: false
+paths:
+  /{date}:
+    get:
+      operationId: getCurrentDate
+      parameters:
+        - name: date
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Current date and login
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  date:
+                    type: string
+                  login:
+                    type: string
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: 'FUNCTION_ID'
+        tag: '$latest'
+  /api/rv/{value}:
+    get:
+      operationId: reverseString
+      parameters:
+        - name: value
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Reversed lowercase Latin string
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: 'FUNCTION_ID'
+        tag: '$latest'

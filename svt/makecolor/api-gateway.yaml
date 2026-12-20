@@ -1,0 +1,39 @@
+openapi: '3.0.0'
+info:
+  title: makecolor
+  version: '1.0.0'
+x-yc-apigateway:
+  ignoreTrailingSlashes: false
+paths:
+  /login:
+    get:
+      operationId: getLogin
+      responses:
+        '200':
+          description: Moodle login
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=UTF-8'
+        content:
+          '*': 'demo'
+  /makecolor:
+    get:
+      operationId: makeColor
+      responses:
+        '200':
+          description: Solid-color PNG image
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: 'FUNCTION_ID'
+        service_account_id: 'SERVICE_ACCOUNT_ID'

@@ -1,0 +1,54 @@
+openapi: '3.0.0'
+info:
+  title: size2json
+  version: '6.0.0'
+x-yc-apigateway:
+  ignoreTrailingSlashes: false
+paths:
+  /login/:
+    get:
+      operationId: getLogin
+      responses:
+        '200':
+          description: Login
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=UTF-8'
+          Access-Control-Allow-Origin: '*'
+        content:
+          '*': 'demo'
+  /size2json/:
+    post:
+      operationId: getImageSize
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Image dimensions in pixels
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  width:
+                    type: integer
+                  height:
+                    type: integer
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: 'FUNCTION_ID'
+        tag: '$latest'

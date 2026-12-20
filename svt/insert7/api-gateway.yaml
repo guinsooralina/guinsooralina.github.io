@@ -1,0 +1,53 @@
+openapi: '3.0.0'
+info:
+  title: insert7
+  version: '1.0.0'
+x-yc-apigateway:
+  ignoreTrailingSlashes: false
+paths:
+  /login/:
+    get:
+      operationId: getLogin
+      responses:
+        '200':
+          description: Moodle login
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: dummy
+        http_code: 200
+        http_headers:
+          Content-Type: 'text/plain; charset=UTF-8'
+          Access-Control-Allow-Origin: '*'
+        content:
+          '*': 'demo'
+  /insert/:
+    post:
+      operationId: insertUser
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [login, password, URL]
+              properties:
+                login:
+                  type: string
+                password:
+                  type: string
+                URL:
+                  type: string
+      responses:
+        '200':
+          description: User inserted
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: 'FUNCTION_ID'
+        service_account_id: 'SERVICE_ACCOUNT_ID'
