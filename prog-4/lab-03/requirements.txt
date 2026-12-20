@@ -1,0 +1,6 @@
+fastapi>=0.115,<1
+sqlalchemy[asyncio]>=2.0,<3
+aiosqlite>=0.20,<1
+email-validator>=2,<3
+httpx>=0.28,<1
+uvicorn>=0.30,<1
