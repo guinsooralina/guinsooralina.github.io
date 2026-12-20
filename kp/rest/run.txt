@@ -1,0 +1,8 @@
+00:55:45,586 INFO  [SoapUITestCaseRunner] running step [Select publication]
+00:55:47,589 INFO  [log] Selected post: 1
+00:55:47,592 INFO  [SoapUITestCaseRunner] running step [Review feedback]
+00:55:47,989 INFO  [log] Verified comments: 5
+00:55:47,997 INFO  [SoapUITestCaseRunner] Finished running SoapUI testcase [Editorial review], time taken: 2398ms, status: FINISHED
+Total TestSuites: 1
+Total TestCases: 1 (0 failed)
+Total TestSteps: 2

@@ -120,4 +120,42 @@ export const disciplines: Discipline[] = [
       },
     ],
   },
+  {
+    name: 'Компьютерный практикум',
+    folderUrl: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp',
+    assignments: [
+      {
+        title: 'Лабораторная работа 2. Портфолио на Vite, Sass и Bulma',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp/lab-02',
+      },
+      {
+        title: 'Лабораторная работа 3. HTTP, netcat, cURL и HTTPie',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp/lab-03',
+      },
+      {
+        title: 'Лабораторная работа 4. Размеры PNG на FastAPI и Express',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp/lab-04',
+      },
+      {
+        title: 'Лабораторная работа 5. GET и POST в FastAPI',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp/lab-05',
+      },
+      {
+        title: 'SoapUI. SOAP-сервисы Банка России',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp/soap',
+      },
+      {
+        title: 'SoapUI. REST-сервисы и проверка комментариев',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp/rest',
+      },
+      {
+        title: 'WebAssembly. Планировщик расходов',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp/budget',
+      },
+      {
+        title: 'Нагрузочное тестирование FastAPI, Flask и Tornado',
+        url: 'https://github.com/guinsooralina/guinsooralina.github.io/tree/main/kp/load',
+      },
+    ],
+  },
 ];

@@ -30,6 +30,13 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
+      - name: Build practicum demos
+        run: |
+          npm ci --ignore-scripts --prefix kp/lab-02
+          npm run build --prefix kp/lab-02
+          mkdir -p dist/kp/budget
+          cp -R kp/lab-02/dist dist/kp/lab-02
+          cp kp/budget/{index.html,index.js,index.wasm,app.js} dist/kp/budget/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

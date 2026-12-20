@@ -1,0 +1,20 @@
+$ curl -si http://127.0.0.1:8815/tasks
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 21:58:06 GMT
+server: uvicorn
+content-length: 43
+content-type: application/json
+
+[{"title":"Проверить отчёт"}]
+
+$ curl -si http://127.0.0.1:8815/tasks --json '{"title":"Проверить отчёт"}'
+HTTP/1.1 201 Created
+date: Sun, 20 Dec 2026 21:58:06 GMT
+server: uvicorn
+content-length: 41
+content-type: application/json
+
+{"title":"Проверить отчёт"}
+
+$ curl http://127.0.0.1:8815/tasks
+[{"title":"Проверить отчёт"},{"title":"Проверить отчёт"}]

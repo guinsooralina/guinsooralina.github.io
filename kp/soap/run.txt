@@ -1,0 +1,8 @@
+00:56:20,287 INFO  [SoapUITestCaseRunner] running step [Publication date]
+00:56:22,112 INFO  [log] Publication date: 2026-12-19
+00:56:22,114 INFO  [SoapUITestCaseRunner] running step [Quote for 100 USD]
+00:56:22,952 INFO  [log] 100 USD in RUB: 8344.5800
+00:56:22,961 INFO  [SoapUITestCaseRunner] Finished running SoapUI testcase [Currency quote], time taken: 2663ms, status: FINISHED
+Total TestSuites: 1
+Total TestCases: 1 (0 failed)
+Total TestSteps: 2

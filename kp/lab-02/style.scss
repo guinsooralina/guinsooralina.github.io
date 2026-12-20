@@ -1,0 +1,30 @@
+$ink: #162e36;
+$accent: #006456;
+$paper: #f7f5eb;
+
+@use "bulma/sass" with (
+  $primary: $accent,
+  $link: $accent,
+  $family-primary: (Arial, sans-serif),
+  $radius: 2px
+);
+
+html, body { background: $paper; color: $ink; }
+body { padding: 2rem 6vw 4rem; }
+header { border-bottom: 2px solid $ink; padding-bottom: 1.2rem; }
+strong, a, .title { color: $ink; }
+section.columns { margin-block: 3rem; }
+.title, h2 { font-family: Georgia, serif; font-weight: normal; }
+.title { font-size: clamp(2.4rem, 6vw, 5rem); margin-block: 1rem 2rem; }
+.button.is-primary { background: $accent; color: white; }
+img { aspect-ratio: 4/5; object-fit: cover; width: min(100%, 300px); }
+h2 { font-size: 2rem; margin-bottom: 1rem; }
+nav a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-top: 1px solid #9aa8a6;
+  span { color: $accent; }
+}
+a:hover { text-decoration: underline; }

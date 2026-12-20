@@ -1,0 +1,11 @@
+path,cpu_ms,ping_ms
+high_cpu_endpoint,172.57,125.73
+high_cpu_endpoint_fixed,180.53,60.83
+high_cpu_endpoint,172.14,128.78
+high_cpu_endpoint_fixed,181.44,36.61
+high_cpu_endpoint,173.24,129.71
+high_cpu_endpoint_fixed,181.79,43.12
+high_cpu_endpoint,172.85,123.21
+high_cpu_endpoint_fixed,182.55,36.52
+high_cpu_endpoint,173.88,124.19
+high_cpu_endpoint_fixed,181.62,54.57

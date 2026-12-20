@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project xmlns:con="http://eviware.com/soapui/config" name="Editorial review" soapui-version="5.8.0">
+  <con:settings/>
+  <con:testSuite name="REST">
+    <con:settings/>
+    <con:testCase name="Editorial review" failOnError="true" failTestCaseOnErrors="true">
+      <con:settings/>
+      <con:testStep type="groovy" name="Select publication">
+        <con:settings/>
+        <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:GroovyScriptStep">
+          <script><![CDATA[def getData = { path ->
+    def conn = new URL('https://jsonplaceholder.typicode.com/' + path).openConnection()
+    conn.connectTimeout = 15000
+    conn.readTimeout = 20000
+    conn.setRequestProperty('Accept', 'application/json')
+    assert conn.responseCode == 200
+    return new groovy.json.JsonSlurper().parseText(conn.inputStream.getText('UTF-8'))
+}
+
+def post = getData('posts/1')
+assert post.id == 1 && post.title.trim()
+context.postId = post.id
+log.info "Selected post: ${post.id}"
+]]></script>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="groovy" name="Review feedback">
+        <con:settings/>
+        <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:GroovyScriptStep">
+          <script><![CDATA[def getData = { path ->
+    def conn = new URL('https://jsonplaceholder.typicode.com/' + path).openConnection()
+    conn.connectTimeout = 15000
+    conn.readTimeout = 20000
+    conn.setRequestProperty('Accept', 'application/json')
+    assert conn.responseCode == 200
+    return new groovy.json.JsonSlurper().parseText(conn.inputStream.getText('UTF-8'))
+}
+
+def comments = getData("posts/${context.postId}/comments")
+assert comments instanceof List && !comments.empty
+assert comments.every { it.postId == context.postId && it.body.trim() && it.email.contains('@') }
+assert comments*.id.unique().size() == comments.size()
+log.info "Verified comments: ${comments.size()}"
+]]></script>
+        </con:config>
+      </con:testStep>
+      <con:properties/>
+    </con:testCase>
+    <con:properties/>
+  </con:testSuite>
+  <con:properties/>
+</con:soapui-project>
